@@ -568,8 +568,10 @@ mod tests {
         let ctx = Arc::new(VirtualizationContext::new(Arc::new(PanickingProvider)));
         let ctx_ptr = Arc::into_raw(ctx);
 
-        let mut cb_data = PRJ_CALLBACK_DATA::default();
-        cb_data.InstanceContext = ctx_ptr as *mut core::ffi::c_void;
+        let cb_data = windows::Win32::Storage::ProjectedFileSystem::PRJ_CALLBACK_DATA {
+            InstanceContext: ctx_ptr as *mut core::ffi::c_void,
+            ..Default::default()
+        };
         let guid = GUID::zeroed();
 
         unsafe {
@@ -624,8 +626,10 @@ mod tests {
         let ctx = Arc::new(VirtualizationContext::new(Arc::new(DenyingProvider)));
         let ctx_ptr = Arc::into_raw(ctx);
 
-        let mut cb_data = PRJ_CALLBACK_DATA::default();
-        cb_data.InstanceContext = ctx_ptr as *mut core::ffi::c_void;
+        let cb_data = windows::Win32::Storage::ProjectedFileSystem::PRJ_CALLBACK_DATA {
+            InstanceContext: ctx_ptr as *mut core::ffi::c_void,
+            ..Default::default()
+        };
 
         unsafe {
             let res = get_placeholder_info_cb::<DenyingProvider>(&cb_data);

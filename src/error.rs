@@ -183,7 +183,7 @@ mod tests {
                 "Windows error:",
             ),
             (
-                ProjFsError::Io(std::io::Error::new(std::io::ErrorKind::Other, "io err")),
+                ProjFsError::Io(std::io::Error::other("io err")),
                 "I/O error: io err",
             ),
             (ProjFsError::Cancelled, "Operation was cancelled"),
@@ -280,7 +280,7 @@ mod tests {
             ERROR_ACCESS_DENIED.to_hresult()
         );
 
-        let custom_io = std::io::Error::new(std::io::ErrorKind::Other, "foo");
+        let custom_io = std::io::Error::other("foo");
         assert_eq!(ProjFsError::Io(custom_io).to_hresult(), E_FAIL);
     }
 }
