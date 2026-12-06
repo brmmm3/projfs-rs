@@ -19,7 +19,7 @@ dependencies = [
 
 [[package]]
 name = "projfs-rs"
-version = "0.1.0"
+version = "0.5.0"
 dependencies = [
  "log",
  "windows",
