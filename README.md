@@ -161,3 +161,7 @@ This project is licensed under either of:
 - MIT license ([LICENSE-MIT](LICENSE-MIT) or <http://opensource.org/licenses/MIT>)
 
 at your option.
+
+## LLM usage
+
+The whole project has been built using an AI. The AI used the official documentation, provided by Microsoft, to build this project.
